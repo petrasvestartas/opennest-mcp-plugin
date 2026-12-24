@@ -16,6 +16,9 @@ jobs:
         install: [npm, native]
     runs-on: windows-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
     steps:
       - name: Install uv, first download
         shell: pwsh
@@ -33,46 +36,36 @@ jobs:
         run: irm https://claude.ai/install.ps1 | iex
       - name: Claude Code with dashes
         continue-on-error: true
-        shell: ${{ matrix.shell }}
         run: claude mcp add opennest -- uvx opennest-mcp
       - name: Claude Code list 1
         continue-on-error: true
-        shell: ${{ matrix.shell }}
         run: claude mcp list
       - name: Claude Code remove
         continue-on-error: true
-        shell: ${{ matrix.shell }}
         run: claude mcp remove opennest
       - name: Claude Code without dashes
         continue-on-error: true
-        shell: ${{ matrix.shell }}
         run: claude mcp add opennest uvx opennest-mcp
       - name: Claude Code list 2
         continue-on-error: true
-        shell: ${{ matrix.shell }}
         run: claude mcp list
       - name: Codex with dashes
         if: matrix.install == 'npm'
         continue-on-error: true
-        shell: ${{ matrix.shell }}
         run: codex mcp add opennest -- uvx opennest-mcp
       - name: Codex list 1
         if: matrix.install == 'npm'
         continue-on-error: true
-        shell: ${{ matrix.shell }}
         run: codex mcp list
       - name: Codex remove
         if: matrix.install == 'npm'
         continue-on-error: true
-        shell: ${{ matrix.shell }}
         run: codex mcp remove opennest
       - name: Codex without dashes
         if: matrix.install == 'npm'
         continue-on-error: true
-        shell: ${{ matrix.shell }}
         run: codex mcp add opennest uvx opennest-mcp
       - name: Codex list 2
         if: matrix.install == 'npm'
         continue-on-error: true
-        shell: ${{ matrix.shell }}
         run: codex mcp list
