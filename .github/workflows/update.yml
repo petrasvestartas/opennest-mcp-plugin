@@ -1,7 +1,7 @@
 name: Keep up to date
 
 # Every day: is there a newer opennest-mcp or compas_nest on PyPI? On the first of the month all other packages too.
-# The new pins are tried on every system first. Only if all of that works they are committed to main; otherwise the run is
+# The new pins are tried on every system first. Only if all of that works they are committed, by schedule to main; otherwise the run is
 # red and nothing changes. By hand: gh workflow run update.yml, with -f all=true for all packages.
 # A push only tries what is in the repository.
 #
@@ -95,7 +95,7 @@ jobs:
 
   commit:
     needs: [update, try]
-    if: needs.update.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    if: needs.update.outputs.changed == 'true' && github.ref_type == 'branch'
     runs-on: ubuntu-latest
     permissions:
       contents: write   # the only job that can change the repository
@@ -111,4 +111,4 @@ jobs:
           git config user.email 18013985+petrasvestartas@users.noreply.github.com
           git add claude antigravity
           grep -v "All files agree" message.txt | git commit -q -F -
-          git push origin HEAD:main
+          git push origin "HEAD:$GITHUB_REF"
