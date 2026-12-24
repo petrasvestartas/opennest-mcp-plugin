@@ -37,7 +37,7 @@ A skill, `nesting`, tells the assistant how to use them.
 
 ## What runs on your computer
 
-`uvx` starts the package [opennest-mcp](https://pypi.org/project/opennest-mcp/) in version 0.5.0. At the first start it downloads this package and what it needs from PyPI. It starts one more local process for the solver. Existing files are replaced only when asked.
+`uvx` starts the package [opennest-mcp](https://pypi.org/project/opennest-mcp/) in the version named in `mcp_config.json`. At the first start it downloads this package and what it needs from PyPI. It starts one more local process for the solver. Existing files are replaced only when asked.
 
 ## Privacy
 

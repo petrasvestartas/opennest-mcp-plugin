@@ -2,7 +2,11 @@
   "mcpServers": {
     "opennest": {
       "command": "uvx",
-      "args": ["opennest-mcp==0.5.0"],
+      "args": [
+        "--with", "compas-nest==0.6.1",
+        "--with", "cryptography<49 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+        "opennest-mcp==0.5.0"
+      ],
       "timeoutSeconds": 660
     }
   }
