@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "opennest",
+  "displayName": "OpenNest",
+  "version": "0.5.0",
+  "description": "Nest parts on sheets with little waste for laser, water jet and CNC cutting: DXF, SVG or plain shapes in, checked cutting layout and picture out.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "What is in parts.svg? Are all outlines closed?",
+    "Nest the parts of parts.svg on sheets of 1000 x 1000 mm, 3 mm apart, and write nest.dxf",
+    "Place 10 rectangles of 200 x 100 mm and 8 discs of 60 mm on a sheet of 1000 x 500 mm and compare the solvers"
+  ],
+  "author": { "name": "Petras Vestartas", "url": "https://github.com/petrasvestartas" },
+  "homepage": "https://petrasvestartas.github.io/OpenNest/mcp/",
+  "repository": "https://github.com/petrasvestartas/OpenNest",
+  "license": "MIT",
+  "keywords": ["nesting", "packing", "laser-cutting", "cnc", "dxf", "svg"]
+}
