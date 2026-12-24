@@ -1,0 +1,78 @@
+name: Add commands in the Windows terminals
+
+# PowerShell can swallow "--" when a program was installed by npm. Which spelling works in which terminal?
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  add:
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [pwsh, powershell, cmd]
+        install: [npm, native]
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install uv, first download
+        shell: pwsh
+        run: |
+          irm https://astral.sh/uv/install.ps1 | iex
+          "$env:USERPROFILE\.local\bin" | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+          & "$env:USERPROFILE\.local\bin\uvx.exe" opennest-mcp --version
+      - name: Install by npm
+        if: matrix.install == 'npm'
+        shell: pwsh
+        run: npm install -g @anthropic-ai/claude-code @openai/codex
+      - name: Install by its own installer
+        if: matrix.install == 'native'
+        shell: pwsh
+        run: irm https://claude.ai/install.ps1 | iex
+      - name: Claude Code with dashes
+        continue-on-error: true
+        shell: ${{ matrix.shell }}
+        run: claude mcp add opennest -- uvx opennest-mcp
+      - name: Claude Code list 1
+        continue-on-error: true
+        shell: ${{ matrix.shell }}
+        run: claude mcp list
+      - name: Claude Code remove
+        continue-on-error: true
+        shell: ${{ matrix.shell }}
+        run: claude mcp remove opennest
+      - name: Claude Code without dashes
+        continue-on-error: true
+        shell: ${{ matrix.shell }}
+        run: claude mcp add opennest uvx opennest-mcp
+      - name: Claude Code list 2
+        continue-on-error: true
+        shell: ${{ matrix.shell }}
+        run: claude mcp list
+      - name: Codex with dashes
+        if: matrix.install == 'npm'
+        continue-on-error: true
+        shell: ${{ matrix.shell }}
+        run: codex mcp add opennest -- uvx opennest-mcp
+      - name: Codex list 1
+        if: matrix.install == 'npm'
+        continue-on-error: true
+        shell: ${{ matrix.shell }}
+        run: codex mcp list
+      - name: Codex remove
+        if: matrix.install == 'npm'
+        continue-on-error: true
+        shell: ${{ matrix.shell }}
+        run: codex mcp remove opennest
+      - name: Codex without dashes
+        if: matrix.install == 'npm'
+        continue-on-error: true
+        shell: ${{ matrix.shell }}
+        run: codex mcp add opennest uvx opennest-mcp
+      - name: Codex list 2
+        if: matrix.install == 'npm'
+        continue-on-error: true
+        shell: ${{ matrix.shell }}
+        run: codex mcp list
