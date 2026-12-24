@@ -1,0 +1,74 @@
+name: Install steps of the readme
+
+# The steps a user takes, on fresh computers: uv, first download, add the server to the program, connect, nest.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, macos-15-intel, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install uv (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          irm https://astral.sh/uv/install.ps1 | iex
+          "$env:USERPROFILE\.local\bin" | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Install uv (Mac, Linux)
+        if: runner.os != 'Windows'
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: First download
+        run: time uvx opennest-mcp --version
+      - name: Second start
+        run: time uvx opennest-mcp --version
+      - name: Install the programs
+        run: npm install -g @anthropic-ai/claude-code @openai/codex
+      - name: Claude Code
+        run: |
+          claude mcp add opennest -- uvx opennest-mcp
+          claude mcp list | tee list.txt
+          grep opennest list.txt | grep -q Connected
+      - name: Codex
+        run: |
+          codex mcp add opennest -- uvx opennest-mcp
+          codex mcp list | tee list.txt
+          grep -q opennest list.txt
+      - name: Nest with every solver
+        run: |
+          cat > nest.py <<'PY'
+          import anyio, sys
+          from mcp import Client, StdioServerParameters
+
+          parts = [{"width": 200, "height": 100, "copies": 4}, {"diameter": 60, "copies": 2},
+                   {"outline": [[0, 0], [150, 0], [150, 40], [50, 40], [50, 120], [0, 120]], "copies": 2}]
+          job = {"parts": parts, "sheets": [{"width": 600, "height": 400, "count": 2}], "spacing": 2, "units": "mm", "time_limit": 5}
+
+          async def main():
+              bad = 0
+              async with Client(StdioServerParameters(command="uvx", args=["opennest-mcp"])) as c:
+                  for solver in ("nfp", "collision", "constructive"):
+                      r = await c.call_tool("nest", job | {"solver": solver})
+                      d = r.structured_content
+                      print(solver, r.content[0].text[:300] if r.is_error else (d["placed"], "of", d["total"], "check", d["check"]["ok"]))
+                      bad += r.is_error or d["placed"] != d["total"] or not d["check"]["ok"]
+              sys.exit(bad)
+
+          anyio.run(main)
+          PY
+          uv run --no-project --with "mcp>=2.1,<3" python nest.py
