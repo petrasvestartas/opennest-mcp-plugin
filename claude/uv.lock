@@ -549,10 +549,11 @@ wheels = [
 
 [[package]]
 name = "opennest-mcp"
-version = "0.5.0"
+version = "0.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "compas-nest" },
+    { name = "cryptography", version = "48.0.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'" },
     { name = "ezdxf" },
     { name = "mcp" },
     { name = "pillow" },
@@ -560,14 +561,14 @@ dependencies = [
     { name = "shapely" },
     { name = "svgelements" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9e/18/d9bbc216bfacf695f0ffa548345d6701efd4673ef2d3da68b5bbd1d0b6d4/opennest_mcp-0.5.0.tar.gz", hash = "sha256:480a06f999c2d0c61b9643d04ba9c398849b294727fb49d21e817e1bc9c5cbd2", size = 70620, upload-time = "2026-12-24T01:36:38.267Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e6/01/729bd0eb1595b90577351b97fa684fe8e52cdcf79eb8925e01b7550d254e/opennest_mcp-0.5.1.tar.gz", hash = "sha256:c10c5bdfcffcec6b7e8efdb7f648344e10d38ed52d0efdb5b50a40e4a0825712", size = 71215, upload-time = "2026-12-24T10:38:21.544Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ca/55/527d623f9ada3ff95c79fd806e02cf91cab1c8c95b341d963950cda5c908/opennest_mcp-0.5.0-py3-none-any.whl", hash = "sha256:e62015455929929620998a9b83800ed36efb2fb2619997b64a9638dcd4c30715", size = 60685, upload-time = "2026-12-24T01:36:37.128Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/7a/e5ef28e6f2d42e33d309866db8f0149d644f6a2ca20e90815f7279bb6daa/opennest_mcp-0.5.1-py3-none-any.whl", hash = "sha256:6b1b6781682d02bc0b79bbae9fcde8545a6896edb960c08e8897a872e55cfa89", size = 60972, upload-time = "2026-12-24T10:38:20.476Z" },
 ]
 
 [[package]]
 name = "opennest-plugin"
-version = "0.5.1"
+version = "0.5.2"
 source = { virtual = "." }
 dependencies = [
     { name = "cryptography", version = "48.0.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'" },
@@ -579,7 +580,7 @@ dependencies = [
 requires-dist = [
     { name = "cryptography", marker = "platform_machine != 'x86_64' or sys_platform != 'darwin'", specifier = ">=49" },
     { name = "cryptography", marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'", specifier = "<49" },
-    { name = "opennest-mcp", specifier = "==0.5.0" },
+    { name = "opennest-mcp", specifier = "==0.5.1" },
 ]
 
 [[package]]

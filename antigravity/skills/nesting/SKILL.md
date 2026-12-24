@@ -26,4 +26,4 @@ description: Nest parts on sheets with the OpenNest tools. Use when the user wan
 Solvers: `nfp` for most jobs, touching parts and a fixed order (`input_order`); `collision` for curved parts and any angle;
 `constructive` (OpenNestConstructive) for a few fixed angles and a fixed order. More in the resource `opennest://guide`.
 If the tools are missing, the server did not start. It needs [uv](https://docs.astral.sh/uv/). The first start downloads about 330 MB of
-solvers. Tell the user, and suggest `uvx opennest-mcp==0.5.0 --version` once in a terminal, then a restart. Install nothing yourself.
+solvers. Tell the user, and suggest `uvx opennest-mcp==0.5.1 --version` once in a terminal, then a restart. Install nothing yourself.

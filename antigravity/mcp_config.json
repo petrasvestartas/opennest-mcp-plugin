@@ -5,7 +5,7 @@
       "args": [
         "--with", "compas-nest==0.6.1",
         "--with", "cryptography<49 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
-        "opennest-mcp==0.5.0"
+        "opennest-mcp==0.5.1"
       ],
       "timeoutSeconds": 660
     }
