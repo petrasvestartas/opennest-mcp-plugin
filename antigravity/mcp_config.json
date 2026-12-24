@@ -3,9 +3,9 @@
     "opennest": {
       "command": "uvx",
       "args": [
-        "--with", "compas-nest==0.6.1",
+        "--with", "compas-nest==0.6.4",
         "--with", "cryptography<49 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
-        "opennest-mcp==0.5.1"
+        "opennest-mcp==0.5.2"
       ],
       "timeoutSeconds": 660
     }
