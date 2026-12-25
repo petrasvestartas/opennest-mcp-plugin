@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "opennest",
   "displayName": "OpenNest",
-  "version": "0.5.3",
+  "version": "0.6.0",
   "description": "Nest parts on sheets with little waste for laser, water jet and CNC cutting: DXF, SVG or plain shapes in, checked cutting layout and picture out.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

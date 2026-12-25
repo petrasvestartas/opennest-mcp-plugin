@@ -128,17 +128,17 @@ wheels = [
 
 [[package]]
 name = "compas-nest"
-version = "0.6.4"
+version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "compas" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a5/b1/d4efef6ecf32e92a508a4f1352d1da04b58efec1745b086f6e6684fa36d0/compas_nest-0.6.4.tar.gz", hash = "sha256:02735064d17af275f8bce541b967483ca24b950695cc3a1453c560b226e792b6", size = 1474088, upload-time = "2026-12-24T23:20:26.147Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8f/11/373a2afb42fd9592d589403f1ae019f962b23b8a7942f302fdb04386b25f/compas_nest-0.7.0.tar.gz", hash = "sha256:956aa956022b67a55594a119b3e862bb96a64d386b8beff680a6e477db793039", size = 1489895, upload-time = "2026-12-25T10:27:41.214Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e4/ee/b15db211af1dd8d9828b0329b903fe12cf30fd733ecd22ea6221dc1017ce/compas_nest-0.6.4-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:8b3cbf9bad8a23952e23098677cbfa64f00665eff05f30c36b56d4336b1ad29e", size = 3030011, upload-time = "2026-12-24T23:20:19.582Z" },
-    { url = "https://files.pythonhosted.org/packages/e1/df/9120431947d092d2a43100fdac8c216be2a1eae32d59d91275ea63480676/compas_nest-0.6.4-cp312-abi3-macosx_11_0_x86_64.whl", hash = "sha256:07b4298969e3e85fc2a693011c3ab4f57dedb6b0cbaec30c9a6fc410008314fb", size = 3395684, upload-time = "2026-12-24T23:20:21.413Z" },
-    { url = "https://files.pythonhosted.org/packages/2a/cd/386ca0f1b968514b339cd013557c56ef4435a4aaaa2f931a9fb06ea5881a/compas_nest-0.6.4-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f8311d3795c024512ba95b37e5a6317a823f5a07efa072086ded16ed3fd0d02f", size = 4116586, upload-time = "2026-12-24T23:20:22.998Z" },
-    { url = "https://files.pythonhosted.org/packages/e1/b6/7464178b4874345b50c7d7b6ca866203cb87b85f043cda6eca8d16b450bd/compas_nest-0.6.4-cp312-abi3-win_amd64.whl", hash = "sha256:461d47a846865c7d602ac89645c4c352035c40101266a63569e6eb14466048a2", size = 3867197, upload-time = "2026-12-24T23:20:24.773Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/36/a606bd1db270c0feee2956728978aa6f092e1829f0daa32675743038a284/compas_nest-0.7.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:830c2ea42f4845b9c03ba1cefd7603ad4cfa948d303a8bbf398bf5179aa49c88", size = 3051881, upload-time = "2026-12-25T10:27:34.075Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/f2/b4b1f5329aecf1605eb92d690d35eaa5d2a205a1b9d43e20d7e912ceaf71/compas_nest-0.7.0-cp312-abi3-macosx_11_0_x86_64.whl", hash = "sha256:230b452275da61dd40c87d897274df40ca5432e53776573b91d43f1f765f00a1", size = 3421242, upload-time = "2026-12-25T10:27:36.06Z" },
+    { url = "https://files.pythonhosted.org/packages/d6/50/9538c03cbfed0a808d9d811c557c4b352b1940b762ed89a6ddcc7b2c9854/compas_nest-0.7.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:870d70e301176c2a7aa0e3494e8c2cf41eef20b85144ffcc72fd3f79aa911a6e", size = 4192627, upload-time = "2026-12-25T10:27:37.885Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/40/574fd38858d2bd91c2d678e0e94e5b22840dbb88643f8fdc19c6cd50ddd0/compas_nest-0.7.0-cp312-abi3-win_amd64.whl", hash = "sha256:f280707afee0519a7a0904f1495cd6371ef974f7ce7b3efd42addb004176d1a5", size = 3886773, upload-time = "2026-12-25T10:27:39.428Z" },
 ]
 
 [[package]]
@@ -549,7 +549,7 @@ wheels = [
 
 [[package]]
 name = "opennest-mcp"
-version = "0.5.2"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "compas-nest" },
@@ -561,14 +561,14 @@ dependencies = [
     { name = "shapely" },
     { name = "svgelements" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/90/a6/48cbaf709a90eb83bbf17434605fc5527c60faf48cf53a46e56566da0f7e/opennest_mcp-0.5.2.tar.gz", hash = "sha256:82915eca806e99aa28fe1b8cb1c626e7c9761f3ac139bc0aa0580f24b5c8fe78", size = 74314, upload-time = "2026-12-24T23:37:42.32Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/eb/59/239c0163484e132bcbeb88165a87b07068782c7bc5e4b56585797b30baa7/opennest_mcp-0.6.0.tar.gz", hash = "sha256:4a5b272bd99aa5b9e78e022c469bf199efcb7274bcdf8413cee386c5c0af1571", size = 75934, upload-time = "2026-12-25T10:42:57.847Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4d/68/57827aa91d7f4d87af33b21b80cd0f11ead29eaf2a114e0da7d6df488d7b/opennest_mcp-0.5.2-py3-none-any.whl", hash = "sha256:7bed567e749746b477d76a242f01c7655b612eaa08860fc305bfd5d97830cfdb", size = 60926, upload-time = "2026-12-24T23:37:41.093Z" },
+    { url = "https://files.pythonhosted.org/packages/5f/67/97bc1f3ae287dcd2aef68a0fe2cf586b37c65396a9994e043b22c29bd1cf/opennest_mcp-0.6.0-py3-none-any.whl", hash = "sha256:bb0635dbcf155a2e027943cac44946ab94fcb2322c6bc30c7ba9f7559afb93b9", size = 61811, upload-time = "2026-12-25T10:42:56.662Z" },
 ]
 
 [[package]]
 name = "opennest-plugin"
-version = "0.5.3"
+version = "0.6.0"
 source = { virtual = "." }
 dependencies = [
     { name = "cryptography", version = "48.0.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'" },
@@ -580,7 +580,7 @@ dependencies = [
 requires-dist = [
     { name = "cryptography", marker = "platform_machine != 'x86_64' or sys_platform != 'darwin'", specifier = ">=49" },
     { name = "cryptography", marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'", specifier = "<49" },
-    { name = "opennest-mcp", specifier = "==0.5.2" },
+    { name = "opennest-mcp", specifier = "==0.6.0" },
 ]
 
 [[package]]
