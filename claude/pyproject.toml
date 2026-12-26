@@ -1,10 +1,10 @@
 [project]
 name = "opennest-plugin"
-version = "0.6.0"
+version = "0.7.0"
 description = "Starts the OpenNest MCP server"
 requires-python = ">=3.12,<3.15"
 dependencies = [
-    "opennest-mcp==0.6.0",
+    "opennest-mcp==0.7.0",
     "cryptography<49 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",  # newer ones have no wheel for Mac with Intel
     "cryptography>=49 ; sys_platform != 'darwin' or platform_machine != 'x86_64'",
 ]

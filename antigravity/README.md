@@ -10,7 +10,7 @@ cutting layout and a picture come out.
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then download the solvers once (about 330 MB):
 
 ```sh
-uvx opennest-mcp==0.6.0 --version
+uvx opennest-mcp==0.7.0 --version
 ```
 
 Windows and Linux with Intel or AMD processors, Mac with both kinds. Not on Windows or Linux with ARM processors.
@@ -46,7 +46,7 @@ The server works on your computer, sends nothing and collects nothing. The assis
 
 ## Problems
 
-**The tools are missing:** run `uvx opennest-mcp==0.6.0 --version` in a terminal, then restart.
+**The tools are missing:** run `uvx opennest-mcp==0.7.0 --version` in a terminal, then restart.
 
 Other questions: [guide](https://petrasvestartas.github.io/OpenNest/mcp/) and [issues](https://github.com/petrasvestartas/OpenNest/issues).
 
